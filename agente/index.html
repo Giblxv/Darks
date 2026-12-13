@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sábado Sombrio — Estúdio de Shorts</title>
+<meta name="claude:search" content="Estúdio do canal Sábado Sombrio: agente criativo para YouTube Shorts dark com estética de desenho animado dos anos 80. A pessoa escolhe um nicho e um tema, e o agente gera ganchos, roteiro de narração, cenas cronometradas, prompts de imagem e vídeo em 9:16, CTA e descrição com hashtags, e gera os clipes de cada cena com a API do Gemini (Veo) usando a chave da própria pessoa. Escritório animado de goblins mostra cada etapa. Inclui a identidade visual do canal. Visual retrô com bordas grossas, cores chapadas, monitor de TV animado e esteira de produção. Também lista as skills e ferramentas de cada etapa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4c534,#0f2d33);--panel:light-dark(#fff7e3,#163d45);--ink:light-dark(#1a1410,#fff4dc);
+--soft:light-dark(#5a4a32,#b9d3cf);--line:light-dark(#1a1410,#040d0f);--acc:#e5357b;--sup:light-dark(#1d8c8c,#f4c534);
+--screen:#1d8c8c;--shadow:6px 6px 0 var(--line)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+h1,h2,h3{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* topo */
+header{border-bottom:4px solid var(--line);background:var(--acc);color:#fff}
+header .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:44px;height:44px;animation:wob 3s ease-in-out infinite}
+.logo h1{font-size:clamp(22px,3.4vw,32px);text-shadow:3px 3px 0 var(--line)}
+.chip{margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff7e3;color:#1a1410;border:3px solid var(--line);border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:#999}
+.dot.on{background:#25b35a;animation:pulse 1.6s infinite}
+.dot.off{background:#e0a21b}
+
+/* principal */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;padding-block:28px}
+.panel{background:var(--panel);border:4px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px}
+.panel h2{font-size:22px;margin-bottom:14px}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+.niches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.niche{border:3px solid var(--line);border-radius:12px;background:transparent;padding:8px 10px;text-align:left;min-height:44px;font-weight:500;font-size:14px;transition:transform .15s,background .15s}
+.niche:hover{transform:translate(-2px,-2px)}
+.niche[aria-pressed=true]{background:var(--sup);color:light-dark(#fff,#1a1410);box-shadow:3px 3px 0 var(--line)}
+.niche small{display:block;font-weight:400;opacity:.8;font-size:13px}
+input,select,textarea{width:100%;border:3px solid var(--line);border-radius:10px;background:light-dark(#fff,#0f2d33);padding:10px 12px;font-size:16px;min-height:44px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.go{margin-top:18px;width:100%;min-height:56px;border:4px solid var(--line);border-radius:14px;background:var(--acc);color:#fff;font-family:Bungee,Impact,sans-serif;font-size:20px;box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s}
+.go:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--line)}
+.go:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--line)}
+.go:disabled{opacity:.7;cursor:progress}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+
+/* monitor */
+.tv{position:relative;background:#c8562b;border:4px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:22px;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:18px}
+.tv::before,.tv::after{content:"";position:absolute;top:-34px;width:4px;height:40px;background:var(--line);transform-origin:bottom}
+.tv::before{left:42%;transform:rotate(-28deg)}.tv::after{left:50%;transform:rotate(24deg)}
+.glass{position:relative;border:4px solid var(--line);border-radius:22px;overflow:hidden;background:var(--screen);aspect-ratio:4/3.4;display:grid;place-items:center;isolation:isolate}
+.sun{position:absolute;inset:-60%;background:repeating-conic-gradient(#f4c534 0 10deg,#e5357b 10deg 20deg);opacity:.55;animation:spin 26s linear infinite;z-index:-2}
+.glass::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 2px,transparent 2px 4px);pointer-events:none;animation:flick 4s infinite}
+.phone{width:min(46%,200px);aspect-ratio:9/16;background:#fff7e3;color:#1a1410;border:4px solid #1a1410;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:5px 5px 0 #1a1410;animation:bob 3.2s ease-in-out infinite}
+.phone .tc{font-family:Bungee,Impact,sans-serif;font-size:12px;background:#e5357b;color:#fff;border-radius:6px;padding:2px 6px;align-self:flex-start}
+.phone .vis{flex:1;font-size:12.5px;line-height:1.35;overflow:hidden}
+.phone .cap{font-family:Bungee,Impact,sans-serif;font-size:13px;line-height:1.1;background:#f4c534;border:2px solid #1a1410;border-radius:6px;padding:4px 6px;text-align:center}
+.fade{animation:fade .5s ease}
+.knobs{display:flex;flex-direction:column;gap:14px;align-items:center}
+.knob{width:58px;height:58px;border-radius:50%;background:#f4c534;border:4px solid var(--line);position:relative}
+.knob::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:18px;background:var(--line);transform:translateX(-50%)}
+.knob.k2{animation:turn 6s ease-in-out infinite}
+.grill{width:64px;flex:1;background:repeating-linear-gradient(0deg,var(--line) 0 4px,transparent 4px 10px);border-radius:8px;min-height:60px}
+.scene-nav{display:flex;gap:8px;margin-top:6px}
+.scene-nav button{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);background:#fff7e3;color:#1a1410;font-weight:700}
+
+.vk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) auto;gap:10px;align-items:end}
+.vk label{margin-top:0}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500;margin:10px 0 0}
+.chk input{width:22px;height:22px;min-height:0}
+.vrow{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,190px);gap:14px;align-items:center;border-top:2px solid var(--line);padding:12px 0}
+.vrow video{width:100%;max-width:190px;aspect-ratio:9/16;border:3px solid var(--line);border-radius:10px;background:#1a1410}
+.vst{font-size:14px;font-weight:700}
+.vst.run{color:var(--acc);animation:pulse 1s infinite}
+@media(max-width:600px){.vk,.vrow{grid-template-columns:minmax(0,1fr)}}
+/* escritório dos goblins */
+.office{margin:4px 0 30px;border:4px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;background:light-dark(#2f7f7a,#0b2328)}
+.wall{position:relative;padding:18px 20px 0;background:repeating-linear-gradient(90deg,light-dark(#3a8f89,#123139) 0 26px,light-dark(#2f7f7a,#0e2a30) 26px 52px)}
+.ohead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:#fff7e3}
+.ohead h2{font-size:22px;text-shadow:3px 3px 0 #1a1410}
+.now{background:#fff7e3;color:#1a1410;border:3px solid #1a1410;border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px}
+.clock{margin-left:auto;width:46px;height:46px;border-radius:50%;background:#fff7e3;border:4px solid #1a1410;position:relative}
+.clock i{position:absolute;left:50%;top:50%;width:3px;height:16px;background:#1a1410;transform-origin:50% 0;animation:spin 6s linear infinite;margin-left:-1.5px}
+.clock i+i{height:11px;animation-duration:60s}
+.desks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding-top:56px}
+.desk{position:relative;text-align:center;color:#fff7e3}
+.desk svg{width:100%;height:auto;display:block;overflow:visible}
+.floor{height:18px;background:light-dark(#8a4b2a,#3b2416);border-top:4px solid #1a1410}
+.plate{display:inline-block;font-family:Bungee,Impact,sans-serif;font-size:13px;background:#1a1410;color:#f4c534;border-radius:6px;padding:2px 8px;margin-top:2px}
+.role{display:block;font-size:12.5px;font-weight:500;margin:2px 0 6px;opacity:.9}
+.bub{position:absolute;left:50%;bottom:calc(100% - 46px);transform:translateX(-50%) scale(.6);opacity:0;width:max(100%,150px);background:#fff7e3;color:#1a1410;border:3px solid #1a1410;border-radius:12px;padding:6px 8px;font-size:12.5px;font-weight:700;line-height:1.25;transition:.25s;z-index:2;pointer-events:none}
+.bub::after{content:"";position:absolute;left:50%;bottom:-10px;border:7px solid transparent;border-top-color:#1a1410;transform:translateX(-50%)}
+.work .bub{opacity:1;transform:translateX(-50%) scale(1)}
+.badge{position:absolute;right:8%;top:38px;width:28px;height:28px;border-radius:50%;background:#25b35a;border:3px solid #1a1410;color:#fff;font-weight:700;line-height:22px;font-size:15px;opacity:0;transform:scale(0);transition:.3s}
+.done .badge{opacity:1;transform:scale(1)}
+.zz{font-family:Bungee,Impact,sans-serif;fill:#fff7e3;opacity:0}
+.idle .zz{animation:zz 2.4s infinite}
+.idle .pu,.idle .ey{opacity:0}.lid{opacity:0}.idle .lid{opacity:1}
+.idle .gb{animation:breathe 3s ease-in-out infinite;transform-origin:80px 110px}
+.ey{animation:blink 4.5s infinite;transform-origin:80px 58px}
+.al{transform-origin:58px 96px}.ar{transform-origin:102px 96px}
+.work .al{animation:typeL .22s infinite alternate}.work .ar{animation:typeR .22s .11s infinite alternate}
+.work .gb{animation:hop .44s infinite alternate}
+.work .pu{animation:look 1.2s infinite alternate}
+.work .pr{animation:prop .5s infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.done .mug{animation:sip 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes typeL{from{transform:rotate(-14deg)}to{transform:rotate(8deg)}}
+@keyframes typeR{from{transform:rotate(14deg)}to{transform:rotate(-8deg)}}
+@keyframes hop{to{transform:translateY(-3px)}}
+@keyframes breathe{50%{transform:scale(1.02,.98)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes look{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+@keyframes prop{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-2px)}}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-18px)}}
+@keyframes sip{0%,70%,100%{transform:rotate(0)}80%,90%{transform:rotate(-25deg) translateY(-6px)}}
+
+/* abas */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0;padding:0}
+.tab{border:3px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:light-dark(#ffe07a,#1f4a53);padding:10px 16px;min-height:44px;font-weight:700}
+.tab[aria-selected=true]{background:var(--panel);transform:translateY(4px)}
+.sheet{background:var(--panel);border:4px solid var(--line);border-radius:0 18px 18px 18px;box-shadow:var(--shadow);padding:24px;margin-bottom:40px;min-height:320px}
+.sheet h3{font-size:24px;margin-bottom:6px}
+.meta{color:var(--soft);margin:0 0 18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.btn{border:3px solid var(--line);border-radius:10px;background:transparent;padding:8px 14px;min-height:44px;font-weight:700;font-size:14px;transition:transform .12s}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.pri{background:var(--acc);color:#fff}
+.hooks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hook{border:3px solid var(--line);border-radius:14px;padding:16px;position:relative;animation:pop .45s backwards}
+.hook.best{background:light-dark(#ffe07a,#1f4a53);box-shadow:4px 4px 0 var(--line)}
+.hook .tag{font-family:Bungee,Impact,sans-serif;font-size:13px;color:var(--acc)}
+.hook p{font-size:19px;font-weight:700;line-height:1.3;margin:8px 0 12px}
+.script{max-width:68ch;font-size:19px;line-height:1.6}
+.script p{margin:0 0 16px;animation:pop .4s backwards}
+.script p.cta{border-left:6px solid var(--acc);padding-left:14px;font-weight:700}
+.scenes{display:grid;gap:16px}
+.scene{border:3px solid var(--line);border-radius:14px;display:grid;grid-template-columns:110px minmax(0,1fr);overflow:hidden;animation:pop .4s backwards}
+.scene .t{background:var(--acc);color:#fff;font-family:Bungee,Impact,sans-serif;padding:14px 10px;text-align:center;border-right:3px solid var(--line)}
+.scene .t b{display:block;font-size:30px;font-weight:400}
+.scene .t span{font-size:13px}
+.scene .c{padding:14px 16px}
+.scene dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0 0 10px}
+.scene dt{font-weight:700}.scene dd{margin:0}
+.prompt{background:light-dark(#1a1410,#071a1e);color:#e9f7d8;border-radius:10px;padding:12px 14px;font:13.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.mini{display:flex;gap:8px;flex-wrap:wrap}
+.anchor{border:3px dashed var(--line);border-radius:12px;padding:12px 14px;margin-bottom:18px}
+.anchor summary{font-weight:700;cursor:pointer;min-height:28px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:3px solid var(--line);border-radius:14px;padding:16px}
+.card h4{margin:0 0 6px;font-size:16px}
+.skills{display:grid;gap:18px}
+.phase h4{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:18px;margin:0 0 8px;color:var(--acc)}
+.sk{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:4px 16px;border-top:2px solid var(--line);padding:8px 0}
+.sk code{font-weight:700;font-size:14px}
+.nrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 120px;gap:12px;align-items:center;border-top:2px solid var(--line);padding:10px 0}
+.meter{height:14px;border:2px solid var(--line);border-radius:99px;overflow:hidden;background:transparent}
+.meter i{display:block;height:100%;background:var(--acc)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--line);color:#fff7e3;padding:10px 18px;border-radius:99px;font-weight:700;transition:transform .25s;z-index:9}
+.toast.show{transform:translate(-50%,0)}
+.err{background:#e5357b;color:#fff;border:3px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;font-weight:500}
+footer{border-top:4px solid var(--line);padding:18px 0;font-size:14px;color:var(--soft)}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes flick{0%,96%,100%{opacity:1}97%{opacity:.6}}
+@keyframes turn{0%,100%{transform:rotate(-40deg)}50%{transform:rotate(50deg)}}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}}
+@keyframes fade{from{opacity:0;transform:scale(.96)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hooks{grid-template-columns:minmax(0,1fr)}.desks{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:64px}}
+@media(max-width:520px){.desks{grid-template-columns:repeat(2,minmax(0,1fr))}.clock{display:none}}
+@media(max-width:600px){.tv{grid-template-columns:minmax(0,1fr);padding:14px}.knobs{flex-direction:row;justify-content:center}.grill{min-height:20px;height:44px}
+.niches,.row,.grid2{grid-template-columns:minmax(0,1fr)}.scene{grid-template-columns:minmax(0,1fr)}.scene .t{border-right:0;border-bottom:3px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:center}
+.sk,.nrow{grid-template-columns:minmax(0,1fr)}.sheet{padding:16px}.script{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="40" height="30" rx="8" fill="#f4c534" stroke="#1a1410" stroke-width="3"/><rect x="10" y="17" width="22" height="20" rx="5" fill="#1d8c8c" stroke="#1a1410" stroke-width="3"/><circle cx="38" cy="22" r="3" fill="#1a1410"/><circle cx="38" cy="32" r="3" fill="#1a1410"/><path d="M18 12 12 3M26 12l8-9" stroke="#1a1410" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="25" r="2" fill="#fff"/><circle cx="25" cy="25" r="2" fill="#fff"/><path d="M16 31q5 4 10 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    <h1>Sábado Sombrio</h1>
+  </div>
+  <span>Estúdio de Shorts · agente criativo</span>
+  <div class="chip" id="status"><span class="dot" id="dot"></span><span id="statusTx">Conectando ao Claude…</span></div>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+  <form class="panel" id="brief">
+    <h2>Briefing do vídeo</h2>
+    <label>Nicho</label>
+    <div class="niches" id="niches"></div>
+    <label for="tema">Tema ou história (opcional)</label>
+    <input id="tema" placeholder="Deixe vazio e o agente escolhe uma história real do nicho">
+    <div class="row">
+      <div><label for="dur">Duração</label>
+        <select id="dur"><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="55" selected>55 segundos</option><option value="60">60 segundos</option></select></div>
+      <div><label for="tom">Tom da narração</label>
+        <select id="tom"><option>Tenso e misterioso</option><option>Irônico e afiado</option><option>Chocante e direto</option><option>Contador de histórias</option></select></div>
+    </div>
+    <button class="go" id="go" type="submit">Gerar roteiro ▶</button>
+    <p class="note" id="note">O agente devolve ganchos, roteiro, cenas, prompts em 9:16 e CTA no padrão visual do canal.</p>
+    <div id="err"></div>
+  </form>
+
+  <div>
+    <div class="tv" aria-label="Monitor de pré-visualização das cenas">
+      <div class="glass">
+        <div class="sun"></div>
+        <div class="phone" id="phone"><span class="tc" id="ptc">0–3s</span><div class="vis" id="pvis"></div><div class="cap" id="pcap"></div></div>
+      </div>
+      <div class="knobs"><div class="knob"></div><div class="knob k2"></div><div class="grill"></div>
+        <div class="scene-nav"><button type="button" id="prev" aria-label="Cena anterior">◀</button><button type="button" id="next" aria-label="Próxima cena">▶</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="office" aria-label="Escritório dos goblins: quem está trabalhando agora">
+  <div class="wall">
+    <div class="ohead"><h2>Escritório dos goblins</h2><span class="now" id="now" aria-live="polite">Todo mundo de folga</span><div class="clock" aria-hidden="true"><i></i><i></i></div></div>
+    <div class="desks" id="desks"></div>
+  </div>
+  <div class="floor"></div>
+</section>
+
+<section>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="sheet" id="sheet" role="tabpanel"></div>
+</section>
+</main>
+
+<footer><div class="wrap">Sábado Sombrio · Formato fixo: Shorts 9:16 · Estética: cartoon de sábado de manhã anos 80, qualquer que seja o tema. O projeto de exemplo (A Praga da Dança de 1518) vem pré-carregado.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const STYLE='1980s Saturday morning cartoon style, thick black ink outlines, flat cel-shaded colors, hand-painted gouache backgrounds, slightly faded VHS color palette, subtle film grain and halftone texture, warm magenta, mustard yellow and teal accents, dramatic rim lighting, exaggerated expressive faces, vertical composition';
+const AR='--ar 9:16';
+
+const NICHES=[
+ {id:'historia',nome:'História bizarra',pub:'16–35, curiosos por história',f:96},
+ {id:'misterio',nome:'Mistérios não resolvidos',pub:'18–40, fãs de teorias',f:94},
+ {id:'ciencia',nome:'Ciência perturbadora',pub:'13–30, corpo, espaço e oceano',f:92},
+ {id:'mito',nome:'Mitologia e lendas',pub:'14–30, folclore e monstros',f:90},
+ {id:'animais',nome:'Animais bizarros',pub:'10–25, público jovem e amplo',f:88},
+ {id:'psico',nome:'Psicologia sombria',pub:'18–34, vieses e mente',f:84},
+ {id:'golpes',nome:'Golpes e fraudes famosas',pub:'20–40, dinheiro e escândalo',f:80},
+ {id:'crime',nome:'True crime histórico',pub:'20–45, casos com +100 anos',f:70}
+];
+
+const SKILLS=[
+ {fase:'1 · Pesquisa e pauta',itens:[
+  ['social-media-skills:content-research-and-sourcing','Levantar fontes confiáveis e checar fatos da história.'],
+  ['social-media-skills:idea-generation-and-ideation','Gerar banco de pautas por nicho.'],
+  ['social-media-skills:trend-jacking','Encaixar temas em assuntos em alta.'],
+  ['social-media-skills:viral-reverse-engineering','Dissecar Shorts virais do nicho e copiar a estrutura, não o conteúdo.'],
+  ['social-media-skills:audience-research','Definir o público de cada nicho.']]},
+ {fase:'2 · Roteiro',itens:[
+  ['social-media-skills:hook-writer','Ganchos de 0–3s com curiosidade ou tensão.'],
+  ['social-media-skills:youtube-shorts','Regras de retenção, loop e duração dos Shorts.'],
+  ['social-media-skills:short-form-video-script','Roteiro curto com quebras de tensão.'],
+  ['social-media-skills:storytelling-and-narrative','Arco narrativo e ganchos de continuidade.'],
+  ['social-media-skills:writing-style-and-tone','Voz do canal, sem clichês de IA.']]},
+ {fase:'3 · Direção de cenas e prompts',itens:[
+  ['social-media-skills:scripting-and-storyboarding','Decupagem cronológica com câmera e movimento.'],
+  ['social-media-skills:image-prompt','Prompts de imagem consistentes.'],
+  ['social-media-skills:flux · ideogram · nano-banana','Geradores de imagem; nano-banana ajuda a manter o mesmo personagem.'],
+  ['Higgsfield (MCP conectado)','generate_image / generate_video e personagens fixos via elements.']]},
+ {fase:'4 · Animação e vídeo',itens:[
+  ['social-media-skills:ai-video','Escolher o gerador de vídeo certo para cada cena.'],
+  ['social-media-skills:kling · runway · luma · veo-3','Animar as imagens (image-to-video) com o movimento da cena.'],
+  ['remotion:remotion-create · remotion-render','Montar o vídeo 9:16 por código, em série.'],
+  ['codesign:animate','Animações de texto e cartelas retrô.']]},
+ {fase:'5 · Áudio',itens:[
+  ['social-media-skills:ai-voiceover','Narração com voz consistente do canal.'],
+  ['social-media-skills:ai-music-and-sound · suno','Trilha synthwave e efeitos sonoros.']]},
+ {fase:'6 · Edição e legenda',itens:[
+  ['social-media-skills:captions-and-clipping','Legendas palavra a palavra, que seguram retenção.'],
+  ['remotion:remotion-captions','Legendas animadas no estilo do canal.'],
+  ['social-media-skills:capcut','Finalização manual rápida.']]},
+ {fase:'7 · Publicação e crescimento',itens:[
+  ['social-media-skills:youtube-publishing-and-metadata','Título, descrição e hashtags.'],
+  ['social-media-skills:thumbnail-design','Capa do Short e consistência do feed.'],
+  ['social-media-skills:batch-content-plan · content-calendar','Produção em lote e calendário.'],
+  ['social-media-skills:analytics-and-reporting · experimentation-and-ab-testing','Medir retenção e testar ganchos.'],
+  ['Higgsfield virality_predictor','Prever potencial viral antes de publicar.']]}
+];
+
+const DEMO={
+ titulo:'A Praga da Dança de 1518',nicho:'historia',publico:'16–35 anos, quem curte curiosidades, história e mistério',
+ titulo_video:'400 Pessoas Dançaram Até Morrer (1518)',texto_tela:'ELA NÃO CONSEGUIA PARAR',
+ ganchos:[
+  {tipo:'Imagem mental',texto:'Em 1518, uma mulher começou a dançar na rua. E nunca mais conseguiu parar.'},
+  {tipo:'Choque',texto:'Quatrocentas pessoas dançaram até morrer. E ninguém sabe explicar por quê.'},
+  {tipo:'Ironia',texto:'A cidade achou que a cura era mais música. Foi o pior erro da história.'}],
+ recomendado:0,
+ roteiro:'Em 1518, uma mulher saiu de casa e começou a dançar. Sozinha. No meio da rua. E não parou mais.\n\nSeis dias. Sem música. Sem descanso. Os pés sangravam. E ela continuava.\n\nAté aí era só estranho. O pior veio depois.\n\nOs vizinhos começaram a dançar também. Uma semana depois, eram trinta. No fim do mês, centenas de pessoas se contorciam pelas ruas de Estrasburgo.\n\nE as autoridades tiveram uma ideia. Se o problema é dançar, deixa dançar até cansar.\n\nMontaram um palco. Contrataram músicos. Pagaram dançarinos pra manter o ritmo.\n\nDeu muito errado.\n\nCrônicas da época falam em gente caindo morta de exaustão. Até hoje, historiadores discutem quantos morreram.\n\nE a causa? Fungo no pão. Uma maldição de santo. Ou fome e medo levados ao limite.\n\nA teoria mais aceita é a mais assustadora: sob pavor extremo, a mente pode tomar o controle do corpo. E simplesmente não devolver.',
+ cta:'Qual dessas você acha que foi a verdadeira? Deixa nos comentários. E se inscreve, porque a história real é muito mais estranha que qualquer filme.',
+ personagem:'Frau Troffea: thin woman in her 30s, rosy cheeks, wide manic eyes, messy red hair under a white linen coif, faded blue medieval dress, brown apron, bare bleeding feet',
+ cenario:'medieval Strasbourg street, half-timbered houses, cobblestones, gothic cathedral spire in the background, hot summer sun',
+ cenas:[
+  {inicio:0,fim:3,visual:'Frau Troffea gira sozinha no centro da rua vazia. Vizinhos espiam pelas janelas.',camera:'Zoom rápido do plano aberto até o rosto, tremor de VHS.',legenda:'ELA NÃO CONSEGUIA PARAR',prompt:'Frau Troffea spinning alone in the middle of an empty medieval Strasbourg street, arms raised, manic smile, neighbors peeking from shutters, dust swirling around her feet, high-angle wide shot',movimento:'fast push-in from wide to close-up, slight VHS jitter'},
+  {inicio:3,fim:8,visual:'Mesma pose, céu alternando dia e noite. Letreiro “DIA 1 → DIA 6”.',camera:'Fixa, time-lapse.',legenda:'6 DIAS SEM PARAR',prompt:'Frau Troffea dancing exhausted, sweat drops, sky split into day and night bands, retro title card "DAY 6" in 80s cartoon lettering, medium shot',movimento:'timelapse sky cycling, character loops dance'},
+  {inicio:8,fim:11,visual:'Close nos pés descalços e feridos no paralelepípedo. Vermelho cartoon, sem gore.',camera:'Tilt de baixo pra cima até o rosto.',legenda:'OS PÉS SANGRAVAM',prompt:'extreme close-up of bare bruised feet stomping on cobblestones, stylized cartoon red marks, no gore, dramatic low angle',movimento:'slow tilt up to tired manic face'},
+  {inicio:11,fim:14,visual:'Freeze. A vizinha na janela arregala os olhos e o pé começa a bater sozinho.',camera:'Freeze frame e corte seco.',legenda:'O PIOR VEIO DEPOIS',prompt:'plump medieval woman at a window, eyes widening in horror as her own foot starts tapping on its own, comedic-creepy expression, close-up',movimento:'freeze frame, then foot twitch'},
+  {inicio:14,fim:20,visual:'Dezenas de pessoas dançando em espiral pela rua, catedral ao fundo.',camera:'Drone cartoon subindo em espiral.',legenda:'CENTENAS DANÇANDO',prompt:'dozens of medieval townsfolk dancing uncontrollably in a spiral formation through the street, contorted poses, peasants, bakers, monks, aerial top-down view, chaotic energy',movimento:'rising spiral aerial camera'},
+  {inicio:20,fim:25,visual:'Conselheiros bigodudos na mesa, um com lâmpada de ideia na cabeça.',camera:'Plano médio, zoom cômico.',legenda:'A IDEIA BRILHANTE',prompt:'three pompous medieval city councilors with big mustaches around a candlelit table, one with a glowing cartoon lightbulb above his head, smug expressions, warm interior lighting',movimento:'comedic quick zoom on lightbulb'},
+  {inicio:25,fim:31,visual:'Palco de madeira, músicos, multidão dançando cada vez mais rápido.',camera:'Travelling lateral.',legenda:'MAIS MÚSICA!',prompt:'wooden stage in a town square, medieval musicians with drums, lutes and flutes, crowd dancing frantically below, festive banners, ironic cheerful atmosphere, wide shot',movimento:'lateral tracking shot, increasing tempo'},
+  {inicio:31,fim:36,visual:'A música para. Um dançarino desaba com estrelinhas girando. Cores dessaturam.',camera:'Corte seco, silêncio, câmera lenta.',legenda:'DEU MUITO ERRADO',prompt:'dancer collapsing on the stage, cartoon swirl stars around head, colors desaturated to grey-teal, musicians frozen in shock, dramatic spotlight from above',movimento:'slow motion fall, color drains'},
+  {inicio:36,fim:44,visual:'Tríptico: pão com fungo verde, sombra de São Vito, cérebro pulsando.',camera:'Painéis acendem em sequência.',legenda:'🍞 👼 🧠 ?',prompt:'vertical triptych panels: top a moldy bread loaf glowing toxic green, middle a looming shadow silhouette of a saint with a halo, bottom a pulsing pink cartoon brain with lightning bolts, retro comic book layout',movimento:'panels light up one by one'},
+  {inicio:44,fim:50,visual:'Silhueta com cérebro brilhando e fios de marionete até os membros.',camera:'Dolly-in lento até os olhos.',legenda:'A MENTE NO CONTROLE',prompt:'silhouette of a medieval person with a glowing brain, puppet strings extending from the brain to arms and legs, dark purple background with magenta rim light, eerie mood',movimento:'slow dolly-in, strings tighten'},
+  {inicio:50,fim:55,visual:'Frau Troffea para, vira e encara a câmera. Sorri. Volta a dançar. Tela final de comentário.',camera:'Close fixo, corte seco; último frame casa com o primeiro (loop).',legenda:'COMENTA: 🍞 👼 🧠',prompt:'Frau Troffea stops dancing and slowly turns to stare directly at the viewer, unsettling smile, empty street at dusk, close-up, space for text at bottom',movimento:'head turn to camera, hold 1s, hard cut'}],
+ descricao:'Em julho de 1518, uma mulher começou a dançar numa rua de Estrasburgo e não parou mais. Em semanas, centenas de pessoas estavam dançando com ela. E a solução das autoridades piorou tudo.\n\nFungo no pão, maldição ou histeria coletiva? Conta nos comentários qual teoria você acha que é a real.\n\nFontes: John Waller, "A Time to Dance, A Time to Die" (2008); crônicas de Estrasburgo do século XVI.\n\nSe inscreve no Sábado Sombrio: história real e sombria, em desenho de sábado de manhã.',
+ hashtags:['#shorts','#historia','#curiosidades','#misterio','#pragadadanca','#historiabizarra','#idademedia','#fatoshistoricos','#sabadosombrio']
+};
+
+const STEPS=[
+ {nome:'Fuça',papel:'Pesquisa de nicho',faz:'pesquisando a história',shirt:'#1d8c8c',falas:['Fuçando arquivos de 1500 e pouco…','Checando se a história é real…','Achei uma boa! Anotando fontes…']},
+ {nome:'Anzol',papel:'Ganchos',faz:'fisgando os ganchos',shirt:'#e5357b',falas:['Testando 3 aberturas…','Esse gancho prende em 2 segundos!','Cortando enrolação…']},
+ {nome:'Rabisco',papel:'Roteiro',faz:'escrevendo a narração',shirt:'#f4c534',falas:['Frase curta. Outra frase curta.','Plantando a quebra de tensão…','Tirando clichê de IA…']},
+ {nome:'Claque',papel:'Direção de cenas',faz:'decupando as cenas',shirt:'#c8562b',falas:['Cena 1… AÇÃO!','Zoom rápido aqui, tilt ali…','Fechando o loop no final…']},
+ {nome:'Pincel',papel:'Prompts 9:16',faz:'pintando os prompts',shirt:'#3a6ea5',falas:['Contorno grosso, cor chapada…','Mesmo personagem em toda cena…','Granulado VHS: aplicado.']},
+ {nome:'Berro',papel:'CTA e descrição',faz:'escrevendo CTA, descrição e hashtags',shirt:'#fff7e3',falas:['COMENTA AÍ!','Escolhendo as hashtags…','Descrição com fontes: pronta!']}
+];
+const TABS=[['ganchos','Ganchos'],['roteiro','Roteiro'],['cenas','Cenas e prompts'],['video','Vídeo (Gemini)'],['publi','Publicação'],['canal','Canal'],['skills','Skills'],['nichos','Nichos']];
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let proj=DEMO, nicho='historia', tab='ganchos', sc=0, sample=null, busy=false, timer=null;
+
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const last=load('dt80-last',null); if(last&&last.cenas)proj=last;
+nicho=proj.nicho||'historia';
+
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copiado!')}catch(e){toast('Não foi possível copiar')}}
+const fullPrompt=c=>`${STYLE}, ${c.prompt}${proj.cenario&&!/street|room|interior|background/i.test(c.prompt)?', '+proj.cenario:''} ${AR}`;
+const videoPrompt=c=>`${c.prompt}. Camera/animation: ${c.movimento}. ${STYLE}. 9:16 vertical, ${Math.max(2,c.fim-c.inicio)}s`;
+
+const descr=()=>`${(proj.descricao||'').trim()}\n\n${(proj.hashtags||[]).join(' ')}`.trim();
+const BRAND={
+ nome:'Sábado Sombrio',handle:'@SabadoSombrio',
+ slogan:'História real e sombria, em desenho de sábado de manhã.',
+ bio:'Histórias reais, bizarras e sombrias contadas em desenho animado dos anos 80. Mistérios, ciência perturbadora, lendas e os capítulos mais estranhos da história, em menos de um minuto. Vídeos novos toda semana. Liga a TV.',
+ avatar:'1980s Saturday morning cartoon style logo mascot: a chunky retro CRT television with a burnt-orange wooden case, two bent antennas, the screen shows a mischievous grinning face with glowing teal eyes and slight static, thick black ink outlines, flat cel colors, mustard yellow background with magenta sunburst rays, centered, simple and readable at small size --ar 1:1',
+ banner:'1980s Saturday morning cartoon style wide banner: living room at dusk, a retro CRT television glowing teal on a wooden cabinet, cartoon silhouettes of a medieval dancer, a giant squid, a pyramid and a ghost ship spilling out of the screen as colorful smoke, mustard yellow and magenta sunburst behind, thick black ink outlines, flat cel colors, VHS grain, empty center-left space for the title --ar 16:9',
+ cores:[['Mostarda','#F4C534','fundo principal'],['Magenta','#E5357B','destaque, CTA'],['Teal','#1D8C8C','telas, apoio'],['Tijolo TV','#C8562B','mascote, molduras'],['Tinta','#1A1410','contornos'],['Creme','#FFF7E3','legendas, fundos claros']]
+};
+const LOGO=`<svg viewBox="0 0 120 120" width="150" height="150" aria-label="Logo Sábado Sombrio"><circle cx="60" cy="60" r="58" fill="#F4C534" stroke="#1A1410" stroke-width="4"/><g stroke="#E5357B" stroke-width="7" opacity=".7">${Array.from({length:12},(_, i)=>`<line x1="60" y1="60" x2="${60+52*Math.cos(i*Math.PI/6)}" y2="${60+52*Math.sin(i*Math.PI/6)}"/>`).join('')}</g><path d="M48 36 38 18M72 36l10-18" stroke="#1A1410" stroke-width="4" stroke-linecap="round"/><rect x="22" y="34" width="76" height="58" rx="14" fill="#C8562B" stroke="#1A1410" stroke-width="4"/><rect x="30" y="42" width="48" height="42" rx="9" fill="#1D8C8C" stroke="#1A1410" stroke-width="4"/><circle cx="88" cy="52" r="4" fill="#1A1410"/><circle cx="88" cy="68" r="4" fill="#1A1410"/><path d="M40 56l7 4M68 56l-7 4" stroke="#1A1410" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="61" r="3.5" fill="#F4C534"/><circle cx="63" cy="61" r="3.5" fill="#F4C534"/><path d="M41 71q13 9 26-2" stroke="#FFF7E3" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M50 74l3 4 3-4" fill="#FFF7E3"/></svg>`;
+const IN_CLAUDE=/claude\.ai$|claudeusercontent\.com$|claude\.site$/.test(location.hostname);
+const VID={key:load('dt80-gkey',''),model:load('dt80-gmodel','veo-3.1-fast-generate-preview'),remember:!!load('dt80-gkey',''),out:{},queue:false};
+const GAPI='https://generativelanguage.googleapis.com/v1beta/';
+function vset(i,o){VID.out[i]={...(VID.out[i]||{}),...o};if(tab==='video')renderSheet()}
+function readKey(){const k=$('#gkey'),m=$('#gmodel'),r=$('#gsave');if(k)VID.key=k.value.trim();if(m)VID.model=m.value.trim()||'veo-3.1-fast-generate-preview';if(r)VID.remember=r.checked;
+ if(VID.remember){save('dt80-gkey',VID.key);save('dt80-gmodel',VID.model)}else{try{localStorage.removeItem('dt80-gkey')}catch(e){}}}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function gfetch(url,opt={}){
+ let r;try{r=await fetch(url,{...opt,headers:{'x-goog-api-key':VID.key,...(opt.body?{'Content-Type':'application/json'}:{}),...(opt.headers||{})}})}
+ catch(e){throw new Error(IN_CLAUDE?'O claude.ai bloqueia conexões com o Google. Use a versão local da página.':'Sem conexão com a API do Google (rede ou bloqueio do navegador).')}
+ if(!r.ok){let m='';try{m=(await r.json()).error?.message||''}catch(e){}throw new Error(`Google respondeu ${r.status}${m?': '+m:''}`)}
+ return r;
+}
+async function genVideo(i){
+ if(!VID.key){vset(i,{msg:'Cole a chave de API do Gemini primeiro.'});return}
+ const c=proj.cenas[i];if(!c)return;
+ vset(i,{run:true,msg:'Enviando cena para o Veo…'});
+ try{
+  const body={instances:[{prompt:videoPrompt(c)+'. No text, no subtitles, no watermark.'}],parameters:{aspectRatio:'9:16'}};
+  let op=await (await gfetch(`${GAPI}models/${encodeURIComponent(VID.model)}:predictLongRunning`,{method:'POST',body:JSON.stringify(body)})).json();
+  const t0=Date.now();
+  while(!op.done){
+   if(Date.now()-t0>9*60e3)throw new Error('Demorou demais. Tente de novo.');
+   vset(i,{run:true,msg:`Gerando… ${Math.round((Date.now()-t0)/1000)}s (costuma levar de 1 a 4 min)`});
+   await wait(10000);
+   op=await (await gfetch(GAPI+op.name)).json();
+  }
+  if(op.error)throw new Error(op.error.message||'Erro na geração');
+  const sm=op.response?.generateVideoResponse?.generatedSamples||op.response?.generatedVideos||[];
+  const uri=sm[0]?.video?.uri;
+  if(!uri){const why=op.response?.generateVideoResponse?.raiFilteredReasons;throw new Error(why?'Bloqueado pelo filtro do Google: '+why.join(' '):'O Google não devolveu vídeo.')}
+  vset(i,{run:true,msg:'Baixando o vídeo…'});
+  const blob=await (await gfetch(uri)).blob();
+  if(VID.out[i]?.url)URL.revokeObjectURL(VID.out[i].url);
+  vset(i,{run:false,url:URL.createObjectURL(blob),msg:'Pronto ✓'});
+ }catch(e){vset(i,{run:false,msg:'Falhou: '+e.message})}
+}
+async function genAll(){
+ if(VID.queue)return;VID.queue=true;
+ for(let i=0;i<proj.cenas.length;i++){if(!VID.out[i]?.url)await genVideo(i);if(!VID.key)break}
+ VID.queue=false;toast('Fila de vídeos terminada');
+}
+function renderNiches(){
+ $('#niches').innerHTML=NICHES.map(n=>`<button type="button" class="niche" data-n="${n.id}" aria-pressed="${n.id===nicho}">${esc(n.nome)}<small>${esc(n.pub)}</small></button>`).join('');
+}
+const PROPS=[
+ '<g class="pr"><circle cx="122" cy="88" r="10" fill="#bfe8f0" stroke="#1a1410" stroke-width="3"/><path d="M129 95l8 10" stroke="#1a1410" stroke-width="5" stroke-linecap="round"/></g><rect x="22" y="94" width="22" height="7" fill="#e5357b" stroke="#1a1410" stroke-width="2"/><rect x="24" y="87" width="20" height="7" fill="#f4c534" stroke="#1a1410" stroke-width="2"/><rect x="21" y="101" width="24" height="7" fill="#1d8c8c" stroke="#1a1410" stroke-width="2"/>',
+ '<g class="pr"><path d="M118 108 142 40" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round"/><path d="M142 40v34" stroke="#1a1410" stroke-width="1.5"/><path d="M142 74q0 8-6 6" fill="none" stroke="#1a1410" stroke-width="3" stroke-linecap="round"/></g>',
+ '<rect x="56" y="76" width="48" height="20" fill="#fff" stroke="#1a1410" stroke-width="3" class="pr"/><rect x="50" y="94" width="60" height="14" rx="4" fill="#1a1410"/><g fill="#f4c534"><circle cx="60" cy="101" r="2.5"/><circle cx="70" cy="101" r="2.5"/><circle cx="80" cy="101" r="2.5"/><circle cx="90" cy="101" r="2.5"/><circle cx="100" cy="101" r="2.5"/></g>',
+ '<rect x="108" y="88" width="32" height="20" fill="#1a1410"/><g class="pr"><rect x="108" y="80" width="32" height="8" fill="#fff7e3" stroke="#1a1410" stroke-width="2"/><path d="M114 80l4 8M122 80l4 8M130 80l4 8" stroke="#1a1410" stroke-width="3"/></g>',
+ '<ellipse cx="122" cy="102" rx="18" ry="7" fill="#e8c890" stroke="#1a1410" stroke-width="3"/><circle cx="114" cy="101" r="3" fill="#e5357b"/><circle cx="122" cy="99" r="3" fill="#1d8c8c"/><circle cx="130" cy="101" r="3" fill="#f4c534"/><g class="pr"><path d="M136 70 124 96" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round"/><circle cx="124" cy="96" r="3" fill="#e5357b"/></g>',
+ '<g class="pr"><path d="M108 92l22-12v26l-22-8z" fill="#e5357b" stroke="#1a1410" stroke-width="3" stroke-linejoin="round"/><path d="M136 84q6 9 0 18M142 80q9 13 0 26" fill="none" stroke="#fff7e3" stroke-width="3" stroke-linecap="round"/></g>'
+];
+const MUG='<g class="mug"><rect x="24" y="92" width="14" height="16" rx="2" fill="#fff7e3" stroke="#1a1410" stroke-width="3"/><path d="M38 96q6 2 0 8" fill="none" stroke="#1a1410" stroke-width="3"/></g>';
+function goblin(i){
+ const g=STEPS[i];
+ return `<svg viewBox="0 0 160 150" aria-hidden="true">
+ <g class="gb"><path d="M52 112Q52 84 80 84t28 28z" fill="${g.shirt}" stroke="#1a1410" stroke-width="3"/>
+ <path d="M60 56 28 42l30 26z" fill="#6cbf4f" stroke="#1a1410" stroke-width="3" stroke-linejoin="round"/><path d="M100 56l32-14-30 26z" fill="#6cbf4f" stroke="#1a1410" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="80" cy="62" rx="26" ry="23" fill="#6cbf4f" stroke="#1a1410" stroke-width="3"/>
+ <g class="ey"><circle cx="70" cy="57" r="7.5" fill="#fff" stroke="#1a1410" stroke-width="2.5"/><circle cx="90" cy="57" r="7.5" fill="#fff" stroke="#1a1410" stroke-width="2.5"/><circle class="pu" cx="71" cy="58" r="3.2" fill="#1a1410"/><circle class="pu" cx="91" cy="58" r="3.2" fill="#1a1410"/></g>
+ <path class="lid" d="M63 58q7 4 14 0M83 58q7 4 14 0" fill="none" stroke="#1a1410" stroke-width="3" stroke-linecap="round"/>
+ <path d="M76 63q4 9 8 0" fill="#4e9a38" stroke="#1a1410" stroke-width="2.5"/>
+ <path d="M67 72q13 9 26 0" fill="none" stroke="#1a1410" stroke-width="3" stroke-linecap="round"/><path d="M72 74l2.5 4 2.5-3.5M85 74l2.5 3.5 2.5-4" fill="#fff" stroke="#1a1410" stroke-width="1.5"/>
+ <text class="zz" x="104" y="36" font-size="14">z</text><text class="zz" x="112" y="26" font-size="11" style="animation-delay:.8s">z</text></g>
+ <rect x="14" y="108" width="132" height="14" rx="3" fill="#8a4b2a" stroke="#1a1410" stroke-width="3"/><path d="M26 122v26M134 122v26" stroke="#1a1410" stroke-width="5"/>
+ ${i!==0?MUG:''}${PROPS[i]}
+ <g class="al"><path d="M58 96 48 108" stroke="#6cbf4f" stroke-width="8" stroke-linecap="round"/><circle cx="48" cy="108" r="5" fill="#6cbf4f" stroke="#1a1410" stroke-width="2.5"/></g>
+ <g class="ar"><path d="M102 96l10 12" stroke="#6cbf4f" stroke-width="8" stroke-linecap="round"/><circle cx="112" cy="108" r="5" fill="#6cbf4f" stroke="#1a1410" stroke-width="2.5"/></g>
+</svg>`;
+}
+function buildOffice(){
+ $('#desks').innerHTML=STEPS.map((g,i)=>`<div class="desk idle" id="d${i}"><div class="bub" id="b${i}"></div><span class="badge">✓</span>${goblin(i)}<span class="plate">${g.nome}</span><span class="role">${g.papel}</span></div>`).join('');
+}
+let talk=null, curStage=-1;
+function renderPipe(state){
+ let w=-1;
+ STEPS.forEach((g,i)=>{const d=$('#d'+i);const st=state[i]==='ok'?'done':state[i]==='run'?'work':'idle';if(st==='work')w=i;if(!d.classList.contains(st)){d.className='desk '+st}});
+ const allDone=state.length===STEPS.length&&state.every(x=>x==='ok');
+ $('#now').textContent=w>=0?`Agora: ${STEPS[w].nome} está ${STEPS[w].faz}`:allDone?'Roteiro entregue. Goblins no cafezinho ☕':'Todo mundo de folga. Clique em Gerar.';
+ if(w!==curStage){curStage=w;clearInterval(talk);if(w>=0){let k=0;const say=()=>{$('#b'+w).textContent=STEPS[w].falas[k++%STEPS[w].falas.length]};say();talk=setInterval(say,1700)}}
+}
+function renderTabs(){
+ $('#tabs').innerHTML=TABS.map(t=>`<button class="tab" role="tab" data-t="${t[0]}" aria-selected="${t[0]===tab}">${t[1]}</button>`).join('');
+}
+function renderScreen(){
+ const c=proj.cenas[sc]; if(!c)return;
+ const ph=$('#phone');ph.classList.remove('fade');void ph.offsetWidth;ph.classList.add('fade');
+ $('#ptc').textContent=`Cena ${sc+1} · ${c.inicio}–${c.fim}s`;
+ $('#pvis').textContent=c.visual;
+ $('#pcap').textContent=c.legenda||'';
+}
+function md(){
+ const p=proj;
+ return `# ${p.titulo}\nPúblico: ${p.publico}\n\n## Ganchos\n${p.ganchos.map((g,i)=>`${i+1}. ${g.texto}${i===p.recomendado?' (recomendado)':''}`).join('\n')}\n\n## Roteiro\n${p.roteiro}\n\n${p.cta}\n\n## Cenas\n${p.cenas.map((c,i)=>`### Cena ${i+1} (${c.inicio}–${c.fim}s)\nVisual: ${c.visual}\nCâmera: ${c.camera}\nTexto na tela: ${c.legenda||''}\nPrompt imagem: ${fullPrompt(c)}\nPrompt vídeo: ${videoPrompt(c)}`).join('\n\n')}\n\n## Publicação\nTítulo: ${p.titulo_video}\nTexto no 1º segundo: ${p.texto_tela}\n\n### Descrição\n${descr()}`;
+}
+function renderSheet(){
+ const p=proj, s=$('#sheet');
+ const head=`<h3>${esc(p.titulo)}</h3><p class="meta">Público: ${esc(p.publico)} · ${p.cenas.length} cenas · ${p.cenas.at(-1)?.fim||0}s</p>`;
+ if(tab==='ganchos'){
+  s.innerHTML=head+`<div class="hooks">${p.ganchos.map((g,i)=>`<div class="hook ${i===p.recomendado?'best':''}" style="animation-delay:${i*.08}s"><span class="tag">${String.fromCharCode(65+i)} · ${esc(g.tipo)}${i===p.recomendado?' · recomendado':''}</span><p>${esc(g.texto)}</p><button class="btn" data-copy="h${i}">Copiar</button></div>`).join('')}</div>`;
+ }else if(tab==='roteiro'){
+  const g=p.ganchos[p.recomendado]?.texto||'';
+  const paras=p.roteiro.split(/\n\s*\n/).filter(Boolean);
+  s.innerHTML=head+`<div class="bar"><button class="btn pri" data-copy="script">Copiar narração completa</button><span class="meta" style="margin:0">≈ ${(p.roteiro+' '+p.cta).split(/\s+/).length} palavras</span></div><div class="script">${paras.map((t,i)=>`<p style="animation-delay:${i*.05}s">${esc(t)}</p>`).join('')}<p class="cta">${esc(p.cta)}</p></div>`;
+ }else if(tab==='cenas'){
+  s.innerHTML=head+`<details class="anchor"><summary>Bíblia visual (aplicada em todos os prompts)</summary><p><b>Estilo:</b> ${esc(STYLE)}, ${AR}</p>${p.personagem?`<p><b>Personagem fixo:</b> ${esc(p.personagem)}</p>`:''}${p.cenario?`<p><b>Cenário fixo:</b> ${esc(p.cenario)}</p>`:''}</details>
+  <div class="bar"><button class="btn pri" data-copy="allp">Copiar todos os prompts</button></div>
+  <div class="scenes">${p.cenas.map((c,i)=>`<article class="scene" style="animation-delay:${Math.min(i,8)*.05}s"><div class="t"><b>${i+1}</b><span>${c.inicio}–${c.fim}s</span></div><div class="c"><dl><dt>Visual</dt><dd>${esc(c.visual)}</dd><dt>Câmera</dt><dd>${esc(c.camera)}</dd>${c.legenda?`<dt>Na tela</dt><dd>${esc(c.legenda)}</dd>`:''}</dl><div class="prompt">${esc(fullPrompt(c))}</div><div class="mini"><button class="btn" data-copy="i${i}">Prompt de imagem</button><button class="btn" data-copy="v${i}">Prompt de vídeo</button><button class="btn" data-show="${i}">Ver no monitor</button></div></div></article>`).join('')}</div>`;
+ }else if(tab==='publi'){
+  s.innerHTML=head+`<div class="card" style="margin-bottom:16px"><h4>Descrição do vídeo (com hashtags)</h4><div class="prompt" style="background:transparent;color:inherit;border:2px solid var(--line);font:15px/1.55 Rubik,system-ui,sans-serif">${esc(descr())}</div><button class="btn pri" data-copy="desc">Copiar descrição</button></div><div class="grid2"><div class="card"><h4>Título do Short</h4><p>${esc(p.titulo_video)}</p><button class="btn" data-copy="tit">Copiar</button></div><div class="card"><h4>Texto na tela no 1º segundo</h4><p>${esc(p.texto_tela)}</p></div><div class="card"><h4>Hashtags</h4><p>${esc((p.hashtags||[]).join(' '))}</p><button class="btn" data-copy="tags">Copiar</button></div><div class="card"><h4>Pacote completo</h4><p>Ganchos, roteiro, cenas e prompts em Markdown.</p><button class="btn pri" data-copy="all">Copiar tudo</button></div></div>`;
+ }else if(tab==='video'){
+  s.innerHTML=head+`<div class="card" style="margin-bottom:18px"><div class="vk"><div><label for="gkey">Chave de API do Gemini</label><input id="gkey" type="password" autocomplete="off" placeholder="Cole a chave do Google AI Studio" value="${esc(VID.key)}"></div>
+  <div><label for="gmodel">Modelo de vídeo</label><input id="gmodel" list="gmodels" value="${esc(VID.model)}"><datalist id="gmodels"><option value="veo-3.1-generate-preview"><option value="veo-3.1-fast-generate-preview"><option value="veo-3.0-generate-001"><option value="veo-3.0-fast-generate-001"><option value="veo-2.0-generate-001"></datalist></div>
+  <button class="btn pri" id="vall" type="button">Gerar todas as cenas</button></div>
+  <label class="chk"><input type="checkbox" id="gsave" ${VID.remember?'checked':''}> Lembrar a chave neste navegador</label>
+  <p class="note">A chave vai direto do seu navegador para o Google (generativelanguage.googleapis.com) e para mais nenhum lugar. Sem marcar a caixa, ela some quando a página fecha. Cada cena vira um clipe vertical 9:16 (o Veo gera de 4 a 8s; corte no tempo da cena na edição). Cada geração é cobrada na sua conta do Google.</p>
+  <p class="note" id="vcsp"></p></div>
+  <div>${p.cenas.map((c,i)=>{const v=VID.out[i]||{};return `<div class="vrow"><div><b style="font-family:Bungee,Impact,sans-serif">Cena ${i+1}</b><br><small>${c.inicio}–${c.fim}s</small></div><div><p style="margin:0 0 6px">${esc(c.visual)}</p><span class="vst ${v.run?'run':''}" id="vs${i}">${esc(v.msg||'')}</span><div class="mini" style="margin-top:8px"><button class="btn" data-vgen="${i}" ${v.run?'disabled':''}>${v.url?'Gerar de novo':'Gerar vídeo'}</button>${v.url?`<a class="btn" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="${v.url}" download="sabado-sombrio-cena-${i+1}.mp4">Baixar MP4</a>`:''}</div></div><div>${v.url?`<video src="${v.url}" controls loop playsinline></video>`:''}</div></div>`}).join('')}</div>`;
+  if(IN_CLAUDE)$('#vcsp').textContent='Atenção: dentro do claude.ai o navegador bloqueia conexões com outros sites, então a geração com Gemini só funciona na versão local desta página (veja o README do repositório).';
+ }else if(tab==='canal'){
+  const B=BRAND;
+  s.innerHTML=`<div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:22px">${LOGO}<div style="flex:1 1 260px"><h3 style="font-size:clamp(30px,5vw,48px)">${B.nome}</h3><p style="font-size:19px;margin:6px 0 4px;font-weight:700">${esc(B.slogan)}</p><p class="meta" style="margin:0">${B.handle} · confira se o @ está livre antes de criar o canal</p></div></div>
+  <div class="grid2"><div class="card"><h4>Por que esse nome</h4><p>Remete aos desenhos de sábado de manhã dos anos 80, a estética do canal, e avisa logo que o conteúdo é sombrio. É curto, fácil de falar, soa bem em português e cabe em qualquer nicho da lista.</p></div>
+  <div class="card"><h4>Mascote: o Chiado</h4><p>Uma TV de tubo com cara travessa e olhos teal. Aparece no avatar, no banner e na tela final de cada Short, piscando junto com o CTA. Ele "apresenta" o canal sem falar.</p></div></div>
+  <h4 style="font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:18px;margin:24px 0 10px;color:var(--acc)">Paleta</h4>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">${B.cores.map(c=>`<div class="card" style="padding:0;overflow:hidden"><div style="height:64px;background:${c[1]};border-bottom:3px solid var(--line)"></div><div style="padding:10px 12px"><b>${c[0]}</b><br><code>${c[1]}</code><br><small>${c[2]}</small></div></div>`).join('')}</div>
+  <h4 style="font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:18px;margin:24px 0 10px;color:var(--acc)">Tipografia e legendas</h4>
+  <div class="grid2"><div class="card"><p style="font-family:Bungee,Impact,sans-serif;font-size:28px;margin:0 0 6px;line-height:1.1">ELA NÃO PAROU</p><p style="margin:0"><b>Bungee</b> para títulos, texto na tela e legendas: maiúsculas, branco com contorno preto de 6px e a palavra-chave em mostarda.</p></div>
+  <div class="card"><p style="font-size:20px;margin:0 0 6px">Rubik para tudo que é texto corrido.</p><p style="margin:0"><b>Rubik</b> para bio, descrição, banner e comunidade. Legenda sempre no terço central da tela, longe da interface do Shorts.</p></div></div>
+  <h4 style="font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:18px;margin:24px 0 10px;color:var(--acc)">Regras de cada Short</h4>
+  <div class="grid2"><div class="card"><ul style="margin:0;padding-left:20px"><li>Sempre 9:16 e cartoon anos 80, mesmo em tema pesado.</li><li>Gore só estilizado; o choque vem da história.</li><li>Granulado VHS e scanlines leves em todas as cenas.</li><li>Última cena faz loop com a primeira.</li></ul></div>
+  <div class="card"><ul style="margin:0;padding-left:20px"><li>Trilha synthwave baixa; silêncio seco na virada da história.</li><li>Mesma voz de narração em todos os vídeos.</li><li>Tela final: Chiado piscando e a pergunta do CTA.</li><li>Marca d'água do Chiado no canto superior esquerdo.</li></ul></div></div>
+  <h4 style="font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:18px;margin:24px 0 10px;color:var(--acc)">Textos e prompts do canal</h4>
+  <div class="card" style="margin-bottom:12px"><h4>Bio do canal</h4><p>${esc(B.bio)}</p><button class="btn" data-copy="bio">Copiar bio</button></div>
+  <div class="card" style="margin-bottom:12px"><h4>Prompt do avatar (1:1)</h4><div class="prompt">${esc(B.avatar)}</div><button class="btn" data-copy="ava">Copiar prompt</button></div>
+  <div class="card"><h4>Prompt do banner (16:9, 2560×1440)</h4><div class="prompt">${esc(B.banner)}</div><button class="btn" data-copy="ban">Copiar prompt</button></div>`;
+ }else if(tab==='skills'){
+  s.innerHTML=`<h3>Skills da produção</h3><p class="meta">O que usar em cada etapa, do tema ao vídeo publicado. Tudo está disponível nesta conta do Claude.</p><div class="skills">${SKILLS.map(f=>`<div class="phase"><h4>${esc(f.fase)}</h4>${f.itens.map(it=>`<div class="sk"><code>${esc(it[0])}</code><span>${esc(it[1])}</span></div>`).join('')}</div>`).join('')}</div>`;
+ }else{
+  s.innerHTML=`<h3>Nichos para Shorts dark</h3><p class="meta">Encaixe com o cartoon anos 80 e o público de cada nicho. A barra é uma estimativa editorial, não dado de audiência.</p>${NICHES.map(n=>`<div class="nrow"><b>${esc(n.nome)}</b><span>${esc(n.pub)}</span><div class="meter" aria-label="Encaixe ${n.f}%"><i style="width:${n.f}%"></i></div></div>`).join('')}`;
+ }
+}
+function renderAll(){renderNiches();renderTabs();renderSheet();renderScreen()}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.vgen!=null){readKey();genVideo(+b.dataset.vgen)}
+ else if(b.id==='vall'){readKey();genAll()}
+ else if(b.dataset.n){nicho=b.dataset.n;renderNiches()}
+ else if(b.dataset.t){tab=b.dataset.t;renderTabs();renderSheet()}
+ else if(b.dataset.show!=null){sc=+b.dataset.show;renderScreen();$('.tv').scrollIntoView({behavior:'smooth',block:'center'})}
+ else if(b.dataset.copy){const k=b.dataset.copy,p=proj;
+  const map={script:()=>p.roteiro+'\n\n'+p.cta,allp:()=>p.cenas.map((c,i)=>`Cena ${i+1}: ${fullPrompt(c)}`).join('\n\n'),tit:()=>p.titulo_video,tags:()=>(p.hashtags||[]).join(' '),desc:descr,all:md,bio:()=>BRAND.bio,ava:()=>BRAND.avatar,ban:()=>BRAND.banner};
+  const t=map[k]?map[k]():k[0]==='h'?p.ganchos[+k.slice(1)].texto:k[0]==='i'?fullPrompt(p.cenas[+k.slice(1)]):videoPrompt(p.cenas[+k.slice(1)]);
+  copy(t)}
+});
+document.addEventListener('input',e=>{if(e.target.id==='gkey')VID.key=e.target.value.trim();if(e.target.id==='gmodel')VID.model=e.target.value.trim()});
+$('#prev').addEventListener('click',()=>{sc=(sc-1+proj.cenas.length)%proj.cenas.length;renderScreen();auto()});
+$('#next').addEventListener('click',()=>{sc=(sc+1)%proj.cenas.length;renderScreen();auto()});
+function auto(){clearInterval(timer);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;timer=setInterval(()=>{if(!busy){sc=(sc+1)%proj.cenas.length;renderScreen()}},3400)}
+
+function buildPrompt(){
+ const n=NICHES.find(x=>x.id===nicho), tema=$('#tema').value.trim(), dur=+$('#dur').value, tom=$('#tom').value;
+ return `Você é diretor criativo e roteirista de canais dark virais de YouTube Shorts, focado em alta retenção e consistência visual. Estética do canal: cartoon dos anos 80, sempre, qualquer que seja a seriedade do tema.
+
+Nicho: ${n.nome}. Público típico: ${n.pub}.
+Tema: ${tema||'escolha você uma história REAL, verificável e pouco conhecida deste nicho, com potencial viral'}.
+Duração: ${dur} segundos, formato vertical 9:16. Tom: ${tom}.
+
+Regras:
+- Frases curtas e diretas. Português do Brasil natural, sem clichês de IA, sem "Narrador:" e sem rubricas de voz.
+- Só fatos verificáveis. Onde houver incerteza histórica, diga que é incerto em vez de inventar números.
+- 3 ganchos para os primeiros 3 segundos (curiosidade, tensão ou promessa clara), cada um com um rótulo curto do tipo de gancho.
+- Roteiro em blocos curtos separados por linha em branco, com quebras de tensão e ganchos de continuidade entre blocos, começando pelo gancho recomendado.
+- Desfecho marcante e CTA natural pedindo comentário ou inscrição.
+- 9 a 12 cenas cronológicas cobrindo de 0 a ${dur}s sem buracos. Para cada cena: visual (pt-BR), camera (pt-BR), legenda (texto curto na tela, em maiúsculas), prompt (inglês, detalhado, descrevendo personagem, ação, cenário, ângulo e luz; repita a descrição completa do personagem fixo sempre que ele aparecer; NÃO inclua estilo nem --ar, o sistema adiciona) e movimento (inglês, curto, movimento de câmera/animação para image-to-video).
+- A última cena deve permitir loop com a primeira.
+- descricao: descrição para o YouTube em pt-BR, sem hashtags dentro do texto. 1ª linha com o gancho e as palavras-chave da história (é o que aparece na prévia). Depois 2 ou 3 frases de contexto sem entregar o final, uma pergunta para os comentários, uma linha "Fontes:" com referências reais (ou omita se não tiver certeza) e uma linha final convidando a se inscrever no canal Sábado Sombrio.
+- hashtags: de 8 a 12, em minúsculas e sem acento. Primeiro #shorts e as 2 mais fortes do tema (as 3 primeiras aparecem acima do título), depois as de nicho e as específicas da história. Sem hashtags genéricas fora do assunto. Inclua #sabadosombrio por último.
+
+Responda APENAS com um JSON válido, sem texto fora dele, neste formato:
+{"titulo":"","publico":"","titulo_video":"","texto_tela":"","descricao":"","ganchos":[{"tipo":"","texto":""}],"recomendado":0,"roteiro":"","cta":"","personagem":"descrição visual fixa em inglês","cenario":"cenário fixo em inglês","cenas":[{"inicio":0,"fim":3,"visual":"","camera":"","legenda":"","prompt":"","movimento":""}],"hashtags":[""]}`;
+}
+function parse(t){
+ const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('Resposta sem JSON');
+ const o=JSON.parse(t.slice(a,b+1));
+ if(!Array.isArray(o.ganchos)||!Array.isArray(o.cenas)||!o.cenas.length||!o.roteiro)throw new Error('JSON incompleto');
+ o.cenas=o.cenas.map(c=>({...c,inicio:+c.inicio||0,fim:+c.fim||0}));
+ o.recomendado=Math.min(Math.max(+o.recomendado||0,0),o.ganchos.length-1);
+ if(!Array.isArray(o.hashtags))o.hashtags=['#shorts'];if(!o.hashtags.includes('#sabadosombrio'))o.hashtags.push('#sabadosombrio');o.descricao=o.descricao||'';o.nicho=nicho;return o;
+}
+function progress(text){
+ const keys=['"ganchos"','"roteiro"','"cenas"','"movimento"','"hashtags"'];
+ let k=0;keys.forEach((x,i)=>{if(text.includes(x))k=i+1});
+ renderPipe(STEPS.map((_,i)=>i<k?'ok':i===k?'run':''));
+}
+$('#brief').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy)return;
+ $('#err').innerHTML='';
+ if(!sample&&!VID.key){busy=true;const go=$('#go');go.disabled=true;go.textContent='Demonstração…';let k=0;
+  const tick=()=>{renderPipe(STEPS.map((_,i)=>i<k?'ok':i===k?'run':''));if(k++<STEPS.length)setTimeout(tick,1900);else{busy=false;go.disabled=false;go.textContent='Gerar roteiro ▶';proj=DEMO;sc=0;renderAll();$('#err').innerHTML='<div class="err">Isto foi uma demonstração do escritório com o projeto de exemplo. Para gerar roteiros novos, abra esta página no claude.ai.</div>'}};
+  tick();return}
+ busy=true;const go=$('#go');go.disabled=true;go.textContent='Gerando…';
+ renderPipe(['run']);$('#pvis').textContent='Pesquisando a história e montando o roteiro…';$('#pcap').textContent='NO AR EM INSTANTES';$('#ptc').textContent='Gravando';
+ try{
+  let text;
+  if(sample){text=(await sample(buildPrompt(),{modelTier:'default',cache:false,onText:({text})=>progress(text)})).text}
+  else{let k=0;const tk=setInterval(()=>{if(k<4)k++;renderPipe(STEPS.map((_,i)=>i<k?'ok':i===k?'run':''))},4000);renderPipe(['run']);
+   try{const r=await (await gfetch(`${GAPI}models/gemini-2.5-flash:generateContent`,{method:'POST',body:JSON.stringify({contents:[{parts:[{text:buildPrompt()}]}],generationConfig:{responseMimeType:'application/json'}})})).json();
+    text=(r.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('')}finally{clearInterval(tk)}}
+  proj=parse(text);save('dt80-last',proj);sc=0;tab='ganchos';VID.out={};
+  renderPipe(STEPS.map(()=>'ok'));renderAll();toast('Roteiro pronto!');
+ }catch(err){
+  const m=err&&err.code==='rate_limited'?'Muitas gerações seguidas. Espere um minuto e tente de novo.':err&&err.code==='not_granted'?'A permissão para usar o Claude não foi concedida.':'Não deu para montar o roteiro desta vez ('+(err&&err.message||'erro')+'). Tente de novo.';
+  $('#err').innerHTML=`<div class="err">${esc(m)}</div>`;renderPipe([]);renderScreen();
+ }finally{busy=false;go.disabled=false;go.textContent='Gerar roteiro ▶'}
+});
+
+buildOffice();renderAll();renderPipe(last?STEPS.map(()=>'ok'):[]);auto();
+(async()=>{
+ try{sample=await window.claude?.use('sample')}catch(e){sample=null}
+ const on=!!sample;$('#dot').className='dot '+(on?'on':'off');
+ $('#statusTx').textContent=on?'Claude conectado':'Modo demonstração';
+ if(!on){$('#statusTx').textContent=VID.key?'Gemini conectado':'Modo demonstração';if(VID.key)$('#dot').className='dot on';$('#note').textContent=VID.key?'Fora do claude.ai: o roteiro é gerado pelo Gemini com a sua chave.':'Modo demonstração: abra no claude.ai, ou cole a chave do Gemini na aba Vídeo para gerar roteiros e vídeos aqui.'}
+})();
+}
+</script>
+</body>
+</html>
