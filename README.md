@@ -31,3 +31,16 @@ python3 -m http.server 8080
 3. Volte à aba **Vídeo (Gemini)** e clique em **Gerar vídeo** em uma cena ou em **Gerar todas as cenas**.
 
 A chave vai direto do navegador para `generativelanguage.googleapis.com` e só fica salva se você marcar "Lembrar a chave neste navegador". Cada geração é cobrada na sua conta do Google.
+
+## Instalador para Windows
+
+Baixe e execute `windows/SabadoSombrio-Instalador.exe`.
+
+- Instala em `%LOCALAPPDATA%\SabadoSombrio` e não pede permissão de administrador.
+- Cria atalhos na Área de Trabalho e no Menu Iniciar.
+- O atalho liga um servidor local (PowerShell, já incluso no Windows) em `http://localhost:8765` e abre o navegador. Ele só aceita conexões deste computador.
+- Para desinstalar, use "Desinstalar Sábado Sombrio" no Menu Iniciar ou em Configurações > Aplicativos.
+
+Como o instalador não tem assinatura digital, o Windows pode mostrar "O Windows protegeu o computador". Clique em **Mais informações → Executar assim mesmo**.
+
+Para recompilar depois de mudar a página: `makensis windows/instalador.nsi` (NSIS 3).
