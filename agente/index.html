@@ -456,7 +456,7 @@ function md(){
 }
 function renderSheet(){
  const p=proj, s=$('#sheet');
- const head=`<h3>${esc(p.titulo)}</h3><p class="meta">Público: ${esc(p.publico)} · ${p.cenas.length} cenas · ${p.cenas.at(-1)?.fim||0}s</p>`;
+ const head=`<div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap"><h3 style="flex:1 1 260px">${esc(p.titulo)}</h3><button class="btn pri" type="button" data-novo="1" ${busy?'disabled':''}>↻ Gerar novo roteiro</button></div><p class="meta">Público: ${esc(p.publico)} · ${p.cenas.length} cenas · ${p.cenas.at(-1)?.fim||0}s</p>`;
  if(tab==='ganchos'){
   s.innerHTML=head+`<div class="hooks">${p.ganchos.map((g,i)=>`<div class="hook ${i===p.recomendado?'best':''}" style="animation-delay:${i*.08}s"><span class="tag">${String.fromCharCode(65+i)} · ${esc(g.tipo)}${i===p.recomendado?' · recomendado':''}</span><p>${esc(g.texto)}</p><button class="btn" data-copy="h${i}">Copiar</button></div>`).join('')}</div>`;
  }else if(tab==='roteiro'){
@@ -505,7 +505,8 @@ function renderAll(){renderNiches();renderTabs();renderSheet();renderScreen()}
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.vgen!=null){readKey();genVideo(+b.dataset.vgen)}
+ if(b.dataset.novo){NOVO=true;$('#brief').requestSubmit();$('#brief').scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(b.dataset.vgen!=null){readKey();genVideo(+b.dataset.vgen)}
  else if(b.id==='vall'){readKey();genAll()}
  else if(b.dataset.n){nicho=b.dataset.n;renderNiches()}
  else if(b.dataset.t){tab=b.dataset.t;renderTabs();renderSheet()}
@@ -520,12 +521,13 @@ $('#prev').addEventListener('click',()=>{sc=(sc-1+proj.cenas.length)%proj.cenas.
 $('#next').addEventListener('click',()=>{sc=(sc+1)%proj.cenas.length;renderScreen();auto()});
 function auto(){clearInterval(timer);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;timer=setInterval(()=>{if(!busy){sc=(sc+1)%proj.cenas.length;renderScreen()}},3400)}
 
+let NOVO=false;const USADOS=load('dt80-usados',[DEMO.titulo]);
 function buildPrompt(){
  const n=NICHES.find(x=>x.id===nicho), tema=$('#tema').value.trim(), dur=+$('#dur').value, tom=$('#tom').value;
  return `Você é diretor criativo e roteirista de canais dark virais de YouTube Shorts, focado em alta retenção e consistência visual. Estética do canal: cartoon dos anos 80, sempre, qualquer que seja a seriedade do tema.
 
 Nicho: ${n.nome}. Público típico: ${n.pub}.
-Tema: ${tema||'escolha você uma história REAL, verificável e pouco conhecida deste nicho, com potencial viral'}.
+Tema: ${tema?(NOVO?tema+' (faça uma versão NOVA: outro recorte da história, outros ganchos e outra estrutura de cenas, diferente de: '+proj.titulo+')':tema):'escolha você uma história REAL, verificável e pouco conhecida deste nicho, com potencial viral'}.${!tema&&USADOS.length?'\nNão repita nenhuma destas histórias já usadas no canal: '+USADOS.join('; ')+'.':''}
 Duração: ${dur} segundos, formato vertical 9:16. Tom: ${tom}.
 
 Regras:
@@ -556,12 +558,12 @@ function progress(text){
  renderPipe(STEPS.map((_,i)=>i<k?'ok':i===k?'run':''));
 }
 $('#brief').addEventListener('submit',async e=>{
- e.preventDefault();if(busy)return;
+ e.preventDefault();const novo=NOVO;NOVO=false;if(busy)return;NOVO=novo;
  $('#err').innerHTML='';
- if(!sample&&!VID.key){busy=true;const go=$('#go');go.disabled=true;go.textContent='Demonstração…';let k=0;
+ if(!sample&&!VID.key){NOVO=false;busy=true;const go=$('#go');go.disabled=true;go.textContent='Demonstração…';let k=0;
   const tick=()=>{renderPipe(STEPS.map((_,i)=>i<k?'ok':i===k?'run':''));if(k++<STEPS.length)setTimeout(tick,1900);else{busy=false;go.disabled=false;go.textContent='Gerar roteiro ▶';proj=DEMO;sc=0;renderAll();$('#err').innerHTML='<div class="err">Isto foi uma demonstração do escritório com o projeto de exemplo. Para gerar roteiros novos, abra esta página no claude.ai.</div>'}};
   tick();return}
- busy=true;const go=$('#go');go.disabled=true;go.textContent='Gerando…';
+ busy=true;const go=$('#go');go.disabled=true;go.textContent=NOVO?'Gerando novo roteiro…':'Gerando…';renderSheet();
  renderPipe(['run']);$('#pvis').textContent='Pesquisando a história e montando o roteiro…';$('#pcap').textContent='NO AR EM INSTANTES';$('#ptc').textContent='Gravando';
  try{
   let text;
@@ -569,12 +571,12 @@ $('#brief').addEventListener('submit',async e=>{
   else{let k=0;const tk=setInterval(()=>{if(k<4)k++;renderPipe(STEPS.map((_,i)=>i<k?'ok':i===k?'run':''))},4000);renderPipe(['run']);
    try{const r=await (await gfetch(`${GAPI}models/gemini-2.5-flash:generateContent`,{method:'POST',body:JSON.stringify({contents:[{parts:[{text:buildPrompt()}]}],generationConfig:{responseMimeType:'application/json'}})})).json();
     text=(r.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('')}finally{clearInterval(tk)}}
-  proj=parse(text);save('dt80-last',proj);sc=0;tab='ganchos';VID.out={};
+  proj=parse(text);save('dt80-last',proj);if(!USADOS.includes(proj.titulo)){USADOS.push(proj.titulo);if(USADOS.length>40)USADOS.shift();save('dt80-usados',USADOS)}sc=0;tab='ganchos';VID.out={};
   renderPipe(STEPS.map(()=>'ok'));renderAll();toast('Roteiro pronto!');
  }catch(err){
   const m=err&&err.code==='rate_limited'?'Muitas gerações seguidas. Espere um minuto e tente de novo.':err&&err.code==='not_granted'?'A permissão para usar o Claude não foi concedida.':'Não deu para montar o roteiro desta vez ('+(err&&err.message||'erro')+'). Tente de novo.';
   $('#err').innerHTML=`<div class="err">${esc(m)}</div>`;renderPipe([]);renderScreen();
- }finally{busy=false;go.disabled=false;go.textContent='Gerar roteiro ▶'}
+ }finally{NOVO=false;busy=false;go.disabled=false;go.textContent='Gerar roteiro ▶';renderSheet()}
 });
 
 buildOffice();renderAll();renderPipe(last?STEPS.map(()=>'ok'):[]);auto();
